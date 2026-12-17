@@ -32,7 +32,8 @@ class MainWindow(QMainWindow):
 
         self.central_widget.setLayout(self.vbox)
         self.setCentralWidget(self.central_widget)
-        self.resize(1400, 800)
+        self.resize(1400,600)
+        #self.resize(1400, 800)
 
         # creating the frameless window bar up top
         self.setWindowFlag(Qt.WindowType.FramelessWindowHint)
