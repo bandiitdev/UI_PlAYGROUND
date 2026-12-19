@@ -28,6 +28,21 @@ class CustomTitleBar(QWidget):
         self.layout.addWidget(self.minimize_button)
         self.layout.addWidget(self.expand_button)
         self.layout.addStretch()
+#logic for window dragging(Mouepressevent & mousemoveevent)
+    def mousePressEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.drag_position=event.globalPosition()
+            self.window_position =self.window().pos()
+
+    def mouseMoveEvent(self, event):
+        if event.buttons() & Qt.MouseButton.LeftButton:
+            self.delta = event.globalPosition() - self.drag_position
+            self.current=self.delta.toPoint() + self.window_position
+            self.window().move(self.current)
+
+
+
+
 
 
 
